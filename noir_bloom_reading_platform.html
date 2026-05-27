@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;
+  --surface:#110f1a;
+  --surface2:#1a1626;
+  --border:#2d2540;
+  --accent:#9b6dff;
+  --accent2:#c084fc;
+  --rose:#e879a0;
+  --gold:#d4a853;
+  --text:#e8e0f0;
+  --muted:#8a7fa0;
+  --dim:#4a4260;
+}
+body{background:var(--bg);color:var(--text);font-family:'Crimson Pro',serif;min-height:100vh;overflow-x:hidden;cursor:default}
+h1,h2,h3,.nav-logo{font-family:'Cinzel',serif}
+.display{font-family:'Cormorant Garamond',serif}
+
+/* Noise texture overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4;pointer-events:none;z-index:0}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.9rem 2rem}
+.nav-logo{font-size:1.3rem;letter-spacing:.15em;color:var(--accent2);display:flex;align-items:center;gap:.5rem}
+.nav-logo span{color:var(--rose);font-size:1.5rem}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-family:'Crimson Pro',serif;font-size:1rem;letter-spacing:.05em;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--accent2)}
+.nav-btn{background:linear-gradient(135deg,#6d28d9,#9b6dff);border:none;color:#fff;padding:.45rem 1.2rem;border-radius:2rem;font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.1em;cursor:pointer;transition:opacity .2s}
+.nav-btn:hover{opacity:.85}
+
+/* Pages */
+.page{display:none;position:relative;z-index:1}
+.page.active{display:block}
+
+/* ── HOME ── */
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+.hero-glow{position:absolute;width:600px;height:600px;background:radial-gradient(ellipse,rgba(155,109,255,.12) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-glow2{position:absolute;width:300px;height:300px;background:radial-gradient(ellipse,rgba(232,121,160,.08) 0%,transparent 70%);top:30%;left:60%;pointer-events:none}
+.hero-eyebrow{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.3em;color:var(--rose);margin-bottom:1.5rem;text-transform:uppercase}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:300;line-height:1.05;color:#fff;margin-bottom:1rem;font-style:italic}
+.hero-title em{color:var(--accent2);font-style:normal}
+.hero-sub{font-family:'Crimson Pro',serif;font-size:1.25rem;color:var(--muted);max-width:520px;line-height:1.7;margin-bottom:2.5rem;font-style:italic}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:linear-gradient(135deg,#7c3aed,#9b6dff);color:#fff;border:none;padding:.8rem 2rem;border-radius:2rem;font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.12em;cursor:pointer;transition:all .3s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(155,109,255,.35)}
+.btn-ghost{background:transparent;color:var(--accent2);border:1px solid var(--border);padding:.8rem 2rem;border-radius:2rem;font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.12em;cursor:pointer;transition:all .3s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent2)}
+.genre-pills{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:3rem}
+.pill{padding:.3rem .9rem;border-radius:2rem;font-size:.78rem;letter-spacing:.06em;border:1px solid}
+.pill-horror{border-color:#7f1d1d;color:#fca5a5;background:rgba(127,29,29,.15)}
+.pill-mystery{border-color:#1e3a5f;color:#93c5fd;background:rgba(30,58,95,.15)}
+.pill-romance{border-color:#7f1d4a;color:#f9a8d4;background:rgba(127,29,74,.15)}
+.pill-fantasy{border-color:#3b1f6b;color:#c4b5fd;background:rgba(59,31,107,.15)}
+
+/* Featured books strip */
+.section{padding:4rem 2rem;max-width:1100px;margin:0 auto}
+.section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2rem;border-bottom:1px solid var(--border);padding-bottom:1rem}
+.section-title{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.section-link{font-family:'Crimson Pro',serif;font-size:.9rem;color:var(--accent2);cursor:pointer;text-decoration:none;font-style:italic}
+.section-link:hover{color:var(--rose)}
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1.5rem}
+.book-card{cursor:pointer;transition:transform .3s}
+.book-card:hover{transform:translateY(-6px)}
+.book-cover{width:100%;aspect-ratio:2/3;border-radius:6px;position:relative;overflow:hidden;border:1px solid var(--border)}
+.book-cover-img{width:100%;height:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.cover-1{background:linear-gradient(160deg,#1a0a2e 0%,#3b0764 50%,#0a0a0f 100%)}
+.cover-2{background:linear-gradient(160deg,#1a0505 0%,#7f1d1d 50%,#0a0a0f 100%)}
+.cover-3{background:linear-gradient(160deg,#071a30 0%,#1e3a5f 50%,#0a0a0f 100%)}
+.cover-4{background:linear-gradient(160deg,#1a0a14 0%,#7f1d4a 50%,#0a0a0f 100%)}
+.cover-5{background:linear-gradient(160deg,#0a1a0a 0%,#14532d 50%,#0a0a0f 100%)}
+.cover-inner{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;text-align:center}
+.cover-symbol{font-size:2.5rem;margin-bottom:.5rem;opacity:.8}
+.cover-title-text{font-family:'Cormorant Garamond',serif;font-size:.9rem;font-style:italic;color:rgba(255,255,255,.85);line-height:1.3}
+.book-badge{position:absolute;top:.4rem;right:.4rem;background:rgba(155,109,255,.25);border:1px solid var(--accent);color:var(--accent2);font-size:.6rem;letter-spacing:.08em;padding:.15rem .4rem;border-radius:2rem;font-family:'Cinzel',serif}
+.book-meta{margin-top:.6rem}
+.book-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--text);line-height:1.2}
+.book-genre{font-size:.72rem;letter-spacing:.08em;color:var(--muted);margin-top:.2rem;font-family:'Cinzel',serif}
+.book-rating{display:flex;align-items:center;gap:.3rem;margin-top:.3rem;font-size:.78rem;color:var(--gold)}
+
+/* ── LIBRARY ── */
+.library-hero{padding:3rem 2rem 1rem;text-align:center}
+.library-hero h2{font-family:'Cormorant Garamond',serif;font-size:3rem;font-style:italic;font-weight:300;color:#fff}
+.filter-bar{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0}
+.filter-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:.4rem 1rem;border-radius:2rem;font-size:.78rem;letter-spacing:.06em;cursor:pointer;transition:all .2s;font-family:'Cinzel',serif}
+.filter-btn.active,.filter-btn:hover{background:var(--surface2);border-color:var(--accent);color:var(--accent2)}
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:2rem;padding:1rem 2rem 4rem;max-width:1100px;margin:0 auto}
+
+/* ── READER ── */
+.reader-wrap{max-width:720px;margin:0 auto;padding:2rem}
+.reader-topbar{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.reader-back{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.3rem;line-height:1}
+.reader-book-info{flex:1}
+.reader-book-title{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.1em;color:var(--accent2)}
+.reader-chapter{font-size:.82rem;color:var(--muted);margin-top:.1rem}
+.progress-bar{height:2px;background:var(--border);border-radius:2px;margin-bottom:2rem}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--rose));border-radius:2px;width:35%}
+.chapter-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-style:italic;font-weight:300;color:#fff;margin-bottom:.3rem}
+.chapter-num{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.2em;color:var(--rose);margin-bottom:2rem}
+.reader-text{font-family:'Cormorant Garamond',serif;font-size:1.22rem;line-height:1.95;color:#cfc8e0;font-weight:300}
+.reader-text p{margin-bottom:1.4em}
+.reader-text p:first-child::first-letter{font-size:3.5rem;font-family:'Cormorant Garamond',serif;float:left;line-height:.8;margin-right:.1em;color:var(--accent2);font-style:italic}
+.chapter-nav{display:flex;justify-content:space-between;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.chapter-nav button{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:.6rem 1.4rem;border-radius:2rem;font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.1em;cursor:pointer;transition:all .2s}
+.chapter-nav button:hover{border-color:var(--accent);color:var(--accent2)}
+
+/* Comments */
+.comments-section{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.comments-title{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.15em;color:var(--muted);margin-bottom:1.5rem}
+.comment-input-wrap{display:flex;gap:.8rem;margin-bottom:2rem}
+.comment-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#e879a0);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;font-family:'Cinzel',serif}
+.comment-input{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem 1rem;color:var(--text);font-family:'Crimson Pro',serif;font-size:1rem;resize:none;outline:none;transition:border-color .2s}
+.comment-input:focus{border-color:var(--accent)}
+.comment-submit{background:linear-gradient(135deg,#7c3aed,#9b6dff);border:none;color:#fff;padding:.6rem 1.2rem;border-radius:2rem;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.1em;cursor:pointer;align-self:flex-end}
+.comment{display:flex;gap:.8rem;margin-bottom:1.4rem}
+.comment-body{flex:1}
+.comment-user{font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.06em;color:var(--accent2)}
+.comment-time{font-size:.72rem;color:var(--dim);margin-left:.5rem}
+.comment-text{font-family:'Crimson Pro',serif;font-size:.98rem;color:var(--muted);margin-top:.2rem;line-height:1.6;font-style:italic}
+.comment-heart{background:none;border:none;color:var(--dim);font-size:.85rem;cursor:pointer;transition:color .2s;margin-top:.3rem}
+.comment-heart:hover{color:var(--rose)}
+
+/* ── AUTHOR ── */
+.author-page{max-width:800px;margin:0 auto;padding:3rem 2rem}
+.author-header{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;margin-bottom:3rem}
+.author-portrait{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#3b0764,#7f1d4a);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:3rem;font-family:'Cormorant Garamond',serif;color:var(--accent2);font-style:italic}
+.author-name{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;font-style:italic;color:#fff;line-height:1}
+.author-handle{font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.15em;color:var(--rose);margin-top:.3rem}
+.author-stats{display:flex;gap:2rem;margin-top:1rem}
+.stat{text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--accent2)}
+.stat-label{font-size:.72rem;letter-spacing:.08em;color:var(--muted);font-family:'Cinzel',serif}
+.author-bio{font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.9;color:#b0a8c8;font-style:italic;margin-bottom:2rem;padding:1.5rem;border-left:2px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.author-books-title{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.18em;color:var(--muted);margin-bottom:1.2rem;text-transform:uppercase}
+
+/* ── FOOTER HINT ── */
+.page-nav{display:flex;justify-content:center;gap:1rem;padding:2rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.page-nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:.4rem 1rem;border-radius:2rem;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.1em;cursor:pointer;transition:all .2s}
+.page-nav button:hover{border-color:var(--accent);color:var(--accent2)}
+
+.divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:1rem auto}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>✦</span> Noir Bloom</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('library')">Library</a></li>
+    <li><a href="#" onclick="showPage('author')">Author</a></li>
+  </ul>
+  <button class="nav-btn">Sign In</button>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <p class="hero-eyebrow">A Reading Sanctuary</p>
+    <h1 class="hero-title">Where Dark Stories<br><em>Bloom</em></h1>
+    <p class="hero-sub">Immerse yourself in worlds of shadow and wonder. Horror, mystery, romance, and fantasy — all waiting between these pages.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('library')">Explore the Library</button>
+      <button class="btn-ghost" onclick="showPage('author')">Meet the Author</button>
+    </div>
+    <div class="genre-pills">
+      <span class="pill pill-horror">Dark Fiction</span>
+      <span class="pill pill-mystery">Mystery</span>
+      <span class="pill pill-romance">Romance</span>
+      <span class="pill pill-fantasy">Fantasy</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Featured Works</span>
+      <a class="section-link" onclick="showPage('library')">View all →</a>
+    </div>
+    <div class="books-grid">
+      <div class="book-card" onclick="showReader('The Hollow Séance','Dark Fiction / Horror')">
+        <div class="book-cover cover-1"><div class="cover-inner"><div class="cover-symbol">🕯</div><div class="cover-title-text">The Hollow Séance</div></div><span class="book-badge">New</span></div>
+        <div class="book-meta"><div class="book-title">The Hollow Séance</div><div class="book-genre">Dark Fiction</div><div class="book-rating">★★★★★ <span style="color:var(--muted)">4.9</span></div></div>
+      </div>
+      <div class="book-card" onclick="showReader('Crimson Letters','Mystery / Thriller')">
+        <div class="book-cover cover-2"><div class="cover-inner"><div class="cover-symbol">🩸</div><div class="cover-title-text">Crimson Letters</div></div></div>
+        <div class="book-meta"><div class="book-title">Crimson Letters</div><div class="book-genre">Mystery</div><div class="book-rating">★★★★☆ <span style="color:var(--muted)">4.6</span></div></div>
+      </div>
+      <div class="book-card" onclick="showReader('The Moonless Shore','Romance')">
+        <div class="book-cover cover-4"><div class="cover-inner"><div class="cover-symbol">🥀</div><div class="cover-title-text">The Moonless Shore</div></div></div>
+        <div class="book-meta"><div class="book-title">The Moonless Shore</div><div class="book-genre">Romance</div><div class="book-rating">★★★★★ <span style="color:var(--muted)">4.8</span></div></div>
+      </div>
+      <div class="book-card" onclick="showReader('Veil of the Undying','Fantasy')">
+        <div class="book-cover cover-5"><div class="cover-inner"><div class="cover-symbol">🌑</div><div class="cover-title-text">Veil of the Undying</div></div></div>
+        <div class="book-meta"><div class="book-title">Veil of the Undying</div><div class="book-genre">Fantasy</div><div class="book-rating">★★★★☆ <span style="color:var(--muted)">4.7</span></div></div>
+      </div>
+      <div class="book-card" onclick="showReader('Ash & Amaranth','Dark Fiction / Horror')">
+        <div class="book-cover cover-3"><div class="cover-inner"><div class="cover-symbol">🕸</div><div class="cover-title-text">Ash & Amaranth</div></div></div>
+        <div class="book-meta"><div class="book-title">Ash & Amaranth</div><div class="book-genre">Horror</div><div class="book-rating">★★★★★ <span style="color:var(--muted)">5.0</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIBRARY -->
+<div id="page-library" class="page">
+  <div class="library-hero">
+    <h2>The Library</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter(this,'All')">All</button>
+    <button class="filter-btn" onclick="setFilter(this,'Horror')">Dark Fiction</button>
+    <button class="filter-btn" onclick="setFilter(this,'Mystery')">Mystery</button>
+    <button class="filter-btn" onclick="setFilter(this,'Romance')">Romance</button>
+    <button class="filter-btn" onclick="setFilter(this,'Fantasy')">Fantasy</button>
+  </div>
+  <div class="library-grid">
+    <div class="book-card" onclick="showReader('The Hollow Séance','Dark Fiction / Horror')">
+      <div class="book-cover cover-1"><div class="cover-inner"><div class="cover-symbol">🕯</div><div class="cover-title-text">The Hollow Séance</div></div><span class="book-badge">New</span></div>
+      <div class="book-meta"><div class="book-title">The Hollow Séance</div><div class="book-genre">Dark Fiction</div><div class="book-rating">★★★★★ 4.9</div></div>
+    </div>
+    <div class="book-card" onclick="showReader('Crimson Letters','Mystery / Thriller')">
+      <div class="book-cover cover-2"><div class="cover-inner"><div class="cover-symbol">🩸</div><div class="cover-title-text">Crimson Letters</div></div></div>
+      <div class="book-meta"><div class="book-title">Crimson Letters</div><div class="book-genre">Mystery</div><div class="book-rating">★★★★☆ 4.6</div></div>
+    </div>
+    <div class="book-card" onclick="showReader('The Moonless Shore','Romance')">
+      <div class="book-cover cover-4"><div class="cover-inner"><div class="cover-symbol">🥀</div><div class="cover-title-text">The Moonless Shore</div></div></div>
+      <div class="book-meta"><div class="book-title">The Moonless Shore</div><div class="book-genre">Romance</div><div class="book-rating">★★★★★ 4.8</div></div>
+    </div>
+    <div class="book-card" onclick="showReader('Veil of the Undying','Fantasy')">
+      <div class="book-cover cover-5"><div class="cover-inner"><div class="cover-symbol">🌑</div><div class="cover-title-text">Veil of the Undying</div></div></div>
+      <div class="book-meta"><div class="book-title">Veil of the Undying</div><div class="book-genre">Fantasy</div><div class="book-rating">★★★★☆ 4.7</div></div>
+    </div>
+    <div class="book-card" onclick="showReader('Ash & Amaranth','Horror')">
+      <div class="book-cover cover-3"><div class="cover-inner"><div class="cover-symbol">🕸</div><div class="cover-title-text">Ash & Amaranth</div></div></div>
+      <div class="book-meta"><div class="book-title">Ash & Amaranth</div><div class="book-genre">Horror</div><div class="book-rating">★★★★★ 5.0</div></div>
+    </div>
+    <div class="book-card" onclick="showReader('The Last Omen','Mystery')">
+      <div class="book-cover cover-1" style="background:linear-gradient(160deg,#1a0f05,#78350f,#0a0a0f)"><div class="cover-inner"><div class="cover-symbol">🔮</div><div class="cover-title-text">The Last Omen</div></div></div>
+      <div class="book-meta"><div class="book-title">The Last Omen</div><div class="book-genre">Mystery</div><div class="book-rating">★★★★☆ 4.5</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- READER -->
+<div id="page-reader" class="page">
+  <div class="reader-wrap">
+    <div class="reader-topbar">
+      <button class="reader-back" onclick="showPage('library')">←</button>
+      <div class="reader-book-info">
+        <div class="reader-book-title" id="reader-title">The Hollow Séance</div>
+        <div class="reader-chapter">Chapter I — The First Veil</div>
+      </div>
+      <button class="btn-ghost" style="font-size:.7rem;padding:.4rem .9rem">Bookmark</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+
+    <div class="chapter-num">Chapter I</div>
+    <h2 class="chapter-title">The First Veil</h2>
+
+    <div class="reader-text">
+      <p>The candles knew before she did. Three of the seven flames bent eastward without cause — no draught, no open window, no breath but her own — and yet they moved as though something unseen had passed through the room.</p>
+      <p>Mireille Voss set down the leather journal and listened. The old house on Varenne Street had its particular language of settlings and sighs, creaks she had catalogued over six winters until she could distinguish the groan of the second stair from the sigh of the attic beam. But this sound was new. A low, continuous hum beneath the floorboards, like a cello string held forever at the moment before it snaps.</p>
+      <p>She crossed to the séance table — her grandmother's table, ash and iron and older than memory — and placed both palms flat against the cold surface. The grain seemed to shift beneath her skin, as though the wood remembered water, roots, dark earth. As though it remembered how to grow toward light.</p>
+      <p>"Are you here?" she whispered. The candle flames answered by dying all at once. In the sudden dark, something whispered back.</p>
+    </div>
+
+    <div class="chapter-nav">
+      <button>← Previous</button>
+      <button onclick="goNextChapter()">Next Chapter →</button>
+    </div>
+
+    <div class="comments-section">
+      <div class="comments-title">Reader Whispers</div>
+      <div class="comment-input-wrap">
+        <div class="comment-avatar">R</div>
+        <textarea class="comment-input" rows="2" placeholder="Leave your thoughts in the dark…" id="comment-field"></textarea>
+        <button class="comment-submit" onclick="addComment()">Post</button>
+      </div>
+      <div id="comments-list">
+        <div class="comment">
+          <div class="comment-avatar" style="background:linear-gradient(135deg,#1e3a5f,#7c3aed)">S</div>
+          <div class="comment-body">
+            <div><span class="comment-user">silvermoth</span><span class="comment-time">2h ago</span></div>
+            <div class="comment-text">That last line made the hair on my arms stand up. The way you describe the candle flames — I could feel the cold.</div>
+            <button class="comment-heart">♡ 14</button>
+          </div>
+        </div>
+        <div class="comment">
+          <div class="comment-avatar" style="background:linear-gradient(135deg,#7f1d4a,#9b6dff)">L</div>
+          <div class="comment-body">
+            <div><span class="comment-user">lunaarc</span><span class="comment-time">5h ago</span></div>
+            <div class="comment-text">Mireille is already one of my favourite characters ever written. She holds herself so still while everything around her moves.</div>
+            <button class="comment-heart">♡ 31</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTHOR -->
+<div id="page-author" class="page">
+  <div class="author-page">
+    <div class="author-header">
+      <div class="author-portrait">✦</div>
+      <div>
+        <div class="author-name">Your Name</div>
+        <div class="author-handle">✦ @noirbloom</div>
+        <div class="author-stats">
+          <div class="stat"><div class="stat-num">6</div><div class="stat-label">Works</div></div>
+          <div class="stat"><div class="stat-num">12k</div><div class="stat-label">Readers</div></div>
+          <div class="stat"><div class="stat-num">48k</div><div class="stat-label">Reads</div></div>
+        </div>
+      </div>
+    </div>
+
+    <blockquote class="author-bio">
+      I write from the space between sleep and waking — that liminal hour when the mind lets its guards down and the strange things drift in. My stories live in old houses, fog-heavy coastlines, and the hearts of people who have loved too deeply or grieved too long. Welcome to Noir Bloom. I hope you find something here that feels like recognition.
+    </blockquote>
+
+    <div class="author-books-title">All Works</div>
+    <div class="books-grid">
+      <div class="book-card" onclick="showReader('The Hollow Séance','Dark Fiction')">
+        <div class="book-cover cover-1"><div class="cover-inner"><div class="cover-symbol">🕯</div><div class="cover-title-text">The Hollow Séance</div></div></div>
+        <div class="book-meta"><div class="book-title">The Hollow Séance</div><div class="book-genre">Dark Fiction</div></div>
+      </div>
+      <div class="book-card" onclick="showReader('Crimson Letters','Mystery')">
+        <div class="book-cover cover-2"><div class="cover-inner"><div class="cover-symbol">🩸</div><div class="cover-title-text">Crimson Letters</div></div></div>
+        <div class="book-meta"><div class="book-title">Crimson Letters</div><div class="book-genre">Mystery</div></div>
+      </div>
+      <div class="book-card" onclick="showReader('The Moonless Shore','Romance')">
+        <div class="book-cover cover-4"><div class="cover-inner"><div class="cover-symbol">🥀</div><div class="cover-title-text">The Moonless Shore</div></div></div>
+        <div class="book-meta"><div class="book-title">The Moonless Shore</div><div class="book-genre">Romance</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  window.scrollTo(0,0);
+}
+function showReader(title, genre){
+  document.getElementById('reader-title').textContent = title;
+  showPage('reader');
+}
+function setFilter(btn, genre){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function goNextChapter(){
+  document.querySelector('.reader-chapter').textContent = 'Chapter II — The Hollow Tongue';
+  document.querySelector('.chapter-num').textContent = 'Chapter II';
+  document.querySelector('.chapter-title').textContent = 'The Hollow Tongue';
+  document.querySelector('.progress-fill').style.width = '55%';
+  window.scrollTo(0,0);
+}
+function addComment(){
+  const field = document.getElementById('comment-field');
+  const text = field.value.trim();
+  if(!text) return;
+  const list = document.getElementById('comments-list');
+  const colors = ['linear-gradient(135deg,#7c3aed,#e879a0)','linear-gradient(135deg,#14532d,#1e3a5f)','linear-gradient(135deg,#7f1d1d,#7c3aed)'];
+  const c = colors[Math.floor(Math.random()*colors.length)];
+  const div = document.createElement('div');
+  div.className = 'comment';
+  div.innerHTML = `<div class="comment-avatar" style="background:${c}">Y</div><div class="comment-body"><div><span class="comment-user">you</span><span class="comment-time">just now</span></div><div class="comment-text">${text}</div><button class="comment-heart">♡ 0</button></div>`;
+  list.prepend(div);
+  field.value = '';
+}
+</script>
+</body>
+</html>
